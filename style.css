@@ -1,0 +1,190 @@
+body {
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+}
+
+.button {
+  background: var(--surface);
+}
+
+/*
+.left {
+  display: flex;
+  justify-content: start;
+  flex-direction: row;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+}
+
+.right {
+  display: flex;
+  justify-content: end;
+  flex-direction: row;
+}*/
+
+nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.left {
+  display: flex;
+  flex-direction: row;
+  justify-self: start;
+  margin-left: 20px;
+  gap: 20px;
+}
+
+.center {
+  justify-content: center;
+  align-items: center;
+}
+
+.right {
+  justify-self: end;
+  align-items: center;
+  margin-right: 20px;
+}
+
+nav button {
+  --button-size: 50px;
+
+  background-color: var(--border);
+  border-radius: 50%;
+  border: none;
+  width: var(--button-size);
+  height: var(--button-size);
+}
+
+.toggle-theme {
+  width: calc(var(--button-size) * 2.5);
+  height: calc(var(--button-size) - 8px);
+  border-radius: 25px;
+}
+
+.button.active {
+  background: var(--accent);
+}
+
+.wetter-container {
+  --wight-wetter-container: 20px;
+  --wight-gradiant: 20px;
+
+  font-family: sans-serif;
+}
+
+.time-row {
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+
+  display: flex;
+
+  justify-content: space-between;
+  padding-top: 15px;
+  margin-top: -30px;
+  font-size: 1.5em;
+  font-family: sans-serif;
+  font-weight: 1000;
+  font-style: unset;
+  white-space: nowrap;
+}
+
+#forecast-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.weather-card {
+  font-family: "Quicksand", sans-serif;
+  background: linear-gradient(
+    to bottom,
+    #92bde6 50px,
+
+    var(--accent-1) 50px,
+    var(--accent-2)
+  ); /* hellblauer Hintergxrund wie im Screenshot */
+  border-radius: 24px;
+  display: block;
+
+  padding: 24px 28px;
+  width: 300px;
+  color: #1a1a1a;
+}
+
+/* Das Herzstück: 2-Spalten-Grid */
+.weather-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* zwei gleich breite Spalten */
+  column-gap: 16px;
+  row-gap: 14px;
+}
+
+.weather-row {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.weather-row .value {
+  font-weight: 700;
+}
+
+/* Reihenfolge im DOM = Reihenfolge im Grid:
+     Real Feel (links)   |  (leer in Zeile 1, da Sonrise erst Zeile 2 beginnt)
+     Wind (links)         |  Sunrise (rechts)
+     Pressure (links)     |  Sunset (rechts)
+     Humidity (links)     |  (leer)
+  */
+
+/** Die Passive Ansicht**/
+
+.weather-card2 {
+  display: flex;
+  justify-content: space-around;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 0.5px solid rgb(59, 59, 59);
+
+  color: var(--font-color);
+  font-family: "Quicksand", sans-serif;
+  background: linear-gradient(
+    to bottom,
+    var(--surface)
+  ); /* hellblauer Hintergxrund wie im Screenshot */
+  border-radius: 24px;
+  padding: 24px 28px;
+  width: 80px;
+}
+
+.details {
+  display: none;
+}
+
+.separate-line {
+  width: 120px;
+  height: 2px;
+  background-color: #393939;
+}
+
+.Day {
+  font-size: 1.8em;
+  font-weight: 800;
+}
+
+#Temperatur {
+  font-size: 3em;
+  font-weight: bold;
+  margin-top: -40px;
+}

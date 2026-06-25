@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="color.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="left">
+        <button></button>
+        <button></button>
+        <div>
+          <img src="" alt="" />
+          <div id="location">Ort</div>
+        </div>
+      </div>
+      <div class="center">
+
+        <input type="search" placeholder="Search..." />
+      </div>
+
+      <div class="right">
+        <button onclick="toggleTheme()" class="toggle-theme">
+
+          <img src="" alt="" />
+          <div class="toggle">
+            <img src="" alt="" />
+         </button>
+        </div>
+      </div>
+    </nav>
+
+
+    <div id="wetter-container">
+      <h1 id="stadt"></h1>
+      <img id="wetter-icon" src="" alt="Wetter-Icon" width="150" />
+      <p id="temperatur"></p>
+      <p id="beschreibung"></p>
+    </div>
+
+
+
+<div class="weather-card">
+  <div class="time-row">
+    <div class="time-day">Montag</div>
+    <div class="time">11:50</div>
+  </div>
+        
+  <div class="weather-grid">
+
+    <div class="weather-row">
+      Real Feel
+      <span id="real-feel" class="value">18°</span>
+    </div>
+    <div class="weather-row">
+
+    </div>
+
+    <div class="weather-row">
+      Wind:
+      <span id="wind-direction" class="value">N-E</span>,
+      <span id="wind-speed" class="value">5-8 km/h</span>
+    </div>
+
+
+    <div class="weather-row">
+      Pressure:
+      <span id="pressure" class="value">1000 MB</span>
+    </div>
+
+
+    <div class="weather-row">
+      Humidity:
+      <span id="humidity" class="value">51%</span>
+    </div>
+
+
+  </div>
+</div>
+
+<div id="forecast-container"></div>
+
+<template id="weather-card-template">
+  <div class="weather-card2">
+    <span class="Day"></span>
+    <div class="separate-line"></div>
+    <img class="img-weather-card" src="" alt="">
+    <div class="Temperatur"></div>
+
+    <div class="details">
+      <div>Real Feel: <span class="real-feel"></span></div>
+      <div>Wind: <span class="wind"></span></div>
+      <div>Pressure: <span class="pressure"></span></div>
+      <div>Humidity: <span class="humidity"></span></div>
+    </div>
+  </div>
+</template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
