@@ -67,8 +67,12 @@ def forecast_week(city: str):
             tage[datum] = {
                 "datum": datum,
                 "temp": entry["main"]["temp"],
+                "realFeel": entry["main"]["feels_like"],
                 "beschreibung": entry["weather"][0]["description"],
-                "icon_url": f"https://openweathermap.org/img/wn/{entry['weather'][0]['icon']}@2x.png"
+                "icon_url": f"https://openweathermap.org/img/wn/{entry['weather'][0]['icon']}@2x.png",
+                "wind": f"{entry['wind']['speed']} km/h",
+                "pressure": entry["main"]["pressure"],
+                "humidity": entry["main"]["humidity"]
             }
     return list(tage.values())
 
