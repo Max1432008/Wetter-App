@@ -12,24 +12,11 @@ body {
   background: var(--surface);
 }
 
-/*
-.left {
-  display: flex;
-  justify-content: start;
-  flex-direction: row;
+[data-theme="dark"] img {
 }
 
-.center {
-  display: flex;
-  justify-content: center;
-  flex-direction: row;
+[data-theme="light"] img {
 }
-
-.right {
-  display: flex;
-  justify-content: end;
-  flex-direction: row;
-}*/
 
 nav {
   display: grid;
@@ -59,6 +46,12 @@ nav {
 nav button {
   --button-size: 50px;
 
+  --toggle-width: calc(var(--button-size) * 2.2);
+
+  --toggle-height: calc(var(--button-size) - 8px);
+
+  --toggle-img-size: calc(var(--toggle-height) - 10px);
+
   background-color: var(--border);
   border-radius: 50%;
   border: none;
@@ -67,20 +60,72 @@ nav button {
 }
 
 .toggle-theme {
-  width: calc(var(--button-size) * 2.5);
-  height: calc(var(--button-size) - 8px);
+  width: var(--toggle-width);
+  height: var(--toggle-height);
   border-radius: 25px;
+  border: 0.3px solid rgba(106, 106, 106, 0.493);
+}
+
+.img-moon_star {
+  width: 10px;
+  height: 10px;
+}
+
+.img-moon_stars,
+.img-sun {
+  z-index: 10;
+  width: var(--toggle-img-size);
+  height: var(--toggle-img-size);
+}
+
+.img-sun {
+  position: absolute;
+  top: 33px;
+  right: 80px;
+  transform: translate(-50%, -50%);
+}
+
+.img-moon_stars {
+  position: absolute;
+  top: 33px;
+  right: 20px;
+  transform: translate(-50%, -50%);
+}
+
+.toggle {
+  position: absolute;
+  top: 33px;
+  right: 0px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: var(--accent-1);
+  width: var(--button-size);
+  height: var(--button-size);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+  transition: 0.4s ease;
+}
+
+.toggle-light {
+  right: 62px;
 }
 
 .button.active {
   background: var(--accent);
 }
 
+/**   –––––     WEATHER CONTAINER     –––––––––*/
+
 .wetter-container {
   --wight-wetter-container: 20px;
   --wight-gradiant: 20px;
 
   font-family: sans-serif;
+  transition: all 0.5s ease-in-out;
 }
 
 .time-row {
@@ -113,7 +158,7 @@ nav button {
 
     var(--accent-1) 50px,
     var(--accent-2)
-  ); /* hellblauer Hintergxrund wie im Screenshot */
+  );
   border-radius: 24px;
   display: block;
 
@@ -127,7 +172,12 @@ nav button {
   display: grid;
   grid-template-columns: 1fr 1fr; /* zwei gleich breite Spalten */
   column-gap: 16px;
-  row-gap: 14px;
+  row-gap: 30px;
+}
+
+.value {
+  background-color: blue;
+  margin-left: 30px;
 }
 
 .weather-row {
@@ -166,6 +216,7 @@ nav button {
   border-radius: 24px;
   padding: 24px 28px;
   width: 80px;
+  height: 250px;
 }
 
 .details {
@@ -187,4 +238,10 @@ nav button {
   font-size: 3em;
   font-weight: bold;
   margin-top: -40px;
+}
+
+.see-details {
+  background-color: var(--accent-hover-1);
+  width: 220px;
+  transition: all 0.1s ease-in;
 }

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/color.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="left">
+        <button></button>
+        <button></button>
+        <div>
+          <img src="" alt="" />
+          <div id="location">Ort</div>
+        </div>
+      </div>
+      <div class="center">
+        <input type="search" placeholder="Search..." />
+      </div>
+
+      <div class="right">
+        <button onclick="toggleTheme()" class="toggle-theme" >
+          <img class="img-sun" id="img_sun" src="/static/img/sun.svg" alt="" />
+          <div class="toggle" id="div_toggle"></div>
+          <img
+          class="img-moon_stars" id="img_moon_stars"
+              src="/static/img/moon_stars.svg"
+              alt=""
+            />
+          </div>
+        </button>
+      </div>
+    </nav>
+
+    <div id="wetter-container">
+      <h1 id="stadt"></h1>
+      <img id="wetter-icon" src="" alt="Wetter-Icon" width="150" />
+      <p id="temperatur"></p>
+      <p id="beschreibung"></p>
+    </div>
+
+
+    <div id="forecast-container"></div>
+
+    <template id="weather-card-template">
+      <div class="weather-card2">
+        <span class="Day"></span>
+        <div class="separate-line"></div>
+        <img class="img-weather-card" src="" alt="" />
+        <div class="Temperatur"></div>
+
+<div class="details">
+  <div class="row">
+    <span class="label">Real Feel</span>
+    <span class="value real-feel">asdasda</span>
+  </div>
+
+  <div class="row">
+    <span class="label">Wind</span>
+    <span class="value wind"></span>
+  </div>
+
+  <div class="row">
+    <span class="label">Pressure</span>
+    <span class="value pressure"></span>
+  </div>
+
+  <div class="row">
+    <span class="label">Humidity</span>
+    <span class="value humidity"></span>
+  </div>
+</div></div>
+    </template>
+
+    <script src="/static/js/script.js"></script>
+  </body>
+</html>
